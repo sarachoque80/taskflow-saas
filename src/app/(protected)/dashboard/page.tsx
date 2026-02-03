@@ -18,8 +18,7 @@ async function getWorkspaces(): Promise<WorkspaceWithRole[]> {
         id,
         name,
         owner_id,
-        created_at,
-        updated_at
+        created_at
       )
     `)
     .eq("user_id", user.id);
@@ -78,7 +77,7 @@ export default async function DashboardPage() {
                       {workspace.name.charAt(0).toUpperCase()}
                     </div>
                     <span className={`text-xs px-2 py-1 rounded-full ${
-                      workspace.role === "owner"
+                      workspace.role === "admin"
                         ? "bg-primary-100 text-primary-700"
                         : "bg-gray-100 text-gray-700"
                     }`}>
